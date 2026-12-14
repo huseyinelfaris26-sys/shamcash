@@ -9,15 +9,16 @@ env/
 
 # Environments / secrets
 .env
+.env.*
+!.env.example
 
-# Tool caches
+# Tool caches and generated output
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
-
-# Flet
 .flet/
 build/
+dist/
 storage/
 
 # IDE

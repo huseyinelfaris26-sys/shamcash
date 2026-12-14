@@ -1,60 +1,39 @@
 [project]
 name = "shamcash"
 version = "1.0.0"
-description = "A Flet wallet demo for sending, receiving, and tracking money in Arabic."
+description = "Arabic-first ShamCash mobile application shell"
 requires-python = ">=3.10"
 authors = [
     { name = "hussein-ahmed-alfaris", email = "huseyinelfaris26@gmail.com" }
 ]
 dependencies = [
-    "flet"
+    "flet>=0.28.3,<1.0"
 ]
 
 [dependency-groups]
 dev = [
-    "flet-cli",
-    "flet-desktop",
-    "flet-web"
+    "flet-cli>=0.28.3,<1.0",
+    "flet-desktop>=0.28.3,<1.0",
+    "flet-web>=0.28.3,<1.0",
+    # flet-web currently passes openapi_prefix, removed by later FastAPI releases.
+    "fastapi>=0.115.12,<0.116"
 ]
 
 [tool.flet.metadata]
 title = "ShamCash"
 
-[tool.flet.gallery]
-categories = ["Getting Started"]
-
 [tool.flet.android]
-dependencies = [
-    "httpx",
-    "pillow",
-    "pyzbar",
-    "qrcode",
-]
-permissions = ["camera", "biometric"]
-icon_background = "#FFFFFF"
+icon_background = "#1C1F2E"
 bundle_id = "com.husein.shamcash"
 
 [tool.flet.android.splash]
-icon_background = "#1C1F2E"
 color = "#1C1F2E"
 
-[tool.flet.android.boot_screen.flet]
-bgcolor_light = "#161925"
-theme_mode = "light"
-bgcolor_dark = "#1C1F2E"
-startup_message = "app"
-fade_out_duration = 300
-
-[tool.flet.android.permission]
-"android.permission.INTERNET" = true
-"android.permission.POST_NOTIFICATIONS" = true
-
 [tool.flet]
-org = "dev.flet"
+org = "com.husein"
 company = "hussein-ahmed-alfaris"
 copyright = "Copyright (C) 2026 by hussein-ahmed-alfaris"
 product = "ShamCash"
-permissions = ["camera", "biometric"]
 
 [tool.flet.app]
 path = "src"
